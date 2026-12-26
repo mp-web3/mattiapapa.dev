@@ -1,0 +1,46 @@
+---
+interface Props {
+  type: "dial" | "stack";
+}
+const { type } = Astro.props;
+---
+
+<svg
+  class="project-mark"
+  aria-hidden="true"
+  width="83"
+  height="83"
+  viewBox="0 0 100 100"
+  fill="currentColor"
+>
+  {
+    type === "dial" ? (
+      <>
+        {Array.from({ length: 32 }, (_, i) => (
+          <rect
+            x="47.8"
+            y="2"
+            width="4.4"
+            height={i >= 12 && i <= 16 ? 14 : 28}
+            transform={`rotate(${i * 11.25} 50 50)`}
+          />
+        ))}
+        <rect
+          x="47"
+          y="21"
+          width="6"
+          height="36"
+          transform="rotate(49 50 50)"
+        />
+        <circle cx="50" cy="50" r="7" />
+      </>
+    ) : (
+      Array.from({ length: 6 }, (_, i) => (
+        <path
+          d="M4 23 45 4h51L55 23ZM4 27v7h51v-7ZM59 26 96 9v7L59 33Z"
+          transform={`translate(0 ${12 * i})`}
+        />
+      ))
+    )
+  }
+</svg>

@@ -1,27 +1,39 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import PostDetails from "@/layouts/PostDetails.astro";
-import getSortedPosts from "@/utils/getSortedPosts";
-import { getPath } from "@/utils/getPath";
-
-type Props = {
-  post: CollectionEntry<"blog">;
-};
+import { render, type CollectionEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import { publishedPosts, postDate } from "@/utils/posts";
+import { SITE } from "@/config";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
-  const postResult = posts.map(post => ({
-    params: { slug: getPath(post.id, post.filePath, false) },
-    props: { post },
-  }));
-
-  return postResult;
+  const posts = await publishedPosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
 }
-
+interface Props {
+  post: CollectionEntry<"blog">;
+}
 const { post } = Astro.props;
-
-const posts = await getCollection("blog");
-const sortedPosts = getSortedPosts(posts);
+const { title, author, description, pubDatetime, modDatetime, ogImage } =
+  post.data;
+const { Content } = await render(post);
 ---
 
-<PostDetails post={post} posts={sortedPosts} />
+<Layout
+  title={`${title} | ${SITE.author}`}
+  description={description}
+  author={author}
+  published={pubDatetime}
+  modified={modDatetime}
+  image={ogImage}
+>
+  <main id="main-content" class="reading wrap">
+    <a href="/">← {SITE.author}</a>
+    <article>
+      <h1>{title}</h1>
+      <time class="label" datetime={pubDatetime.toISOString()}
+        >{postDate.format(pubDatetime)}</time
+      >
+      <Content />
+    </article>
+    <a href="/rss.xml">RSS</a>
+  </main>
+</Layout>

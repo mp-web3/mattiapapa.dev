@@ -1,5 +1,8 @@
-# Ignore Astro files
-*.astro
+# Ignore local metadata and caches
+.astro/
+.vercel/
+.git/
+.env*
 
 # Ignore node_modules directory
 node_modules/

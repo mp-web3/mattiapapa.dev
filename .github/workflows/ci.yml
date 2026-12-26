@@ -48,3 +48,6 @@ jobs:
 
       - name: "🚀 Build the project"
         run: pnpm run build
+
+      - name: Check published output
+        run: pnpm test
