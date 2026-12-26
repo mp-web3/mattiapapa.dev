@@ -3,7 +3,7 @@ export const SITE = {
   author: "Mattia Papa",
   title: "Mattia Papa — AI Engineer",
   description:
-    "I build tools to understand what AI agents do and check whether their work holds up.",
+    "I build AI agents and workflows to expand what one person can accomplish. My focus is making them reliable enough to trust with real work.",
   linkedin: "https://www.linkedin.com/in/mattia-papa/",
   github: "https://github.com/mp-web3",
 } as const;

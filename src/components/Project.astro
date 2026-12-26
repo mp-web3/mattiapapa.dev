@@ -4,8 +4,8 @@ import ProjectMark from "./ProjectMark.astro";
 interface Props {
   name: string;
   question: string;
-  mark: "dial" | "stack";
-  links: { href: string; label: string; accessibleLabel?: string }[];
+  mark: "dial" | "stack" | "review";
+  links?: { href: string; label: string; accessibleLabel?: string }[];
 }
 const { name, question, mark, links } = Astro.props;
 ---
@@ -16,14 +16,16 @@ const { name, question, mark, links } = Astro.props;
     <h4>{question}</h4>
     <slot />
   </div>
-  <div class="project-links">
-    {
-      links.map(({ href, label, accessibleLabel }) => (
-        <a href={href} aria-label={accessibleLabel}>
-          {label}
-          <Arrow />
-        </a>
-      ))
-    }
-  </div>
+  {
+    links && (
+      <div class="project-links">
+        {links.map(({ href, label, accessibleLabel }) => (
+          <a href={href} aria-label={accessibleLabel}>
+            {label}
+            <Arrow />
+          </a>
+        ))}
+      </div>
+    )
+  }
 </article>

@@ -55,6 +55,26 @@ const posts = await publishedPosts();
     <section class="work wrap" aria-labelledby="selected">
       <h2 class="label" id="selected">Selected work</h2>
       <Project
+        name="My workflow"
+        mark="review"
+        question="How much work can we reliably delegate to AI?"
+      >
+        <p>
+          I built a personal framework around Claude Code for code reviews,
+          release preparation and operational reports. My agents share context
+          across repositories and run checks I’ve written for recurring tasks.
+        </p>
+        <p>
+          Take a pull request. One agent reviews the changes. A second agent
+          checks the findings independently. I decide which issues need a fix.
+        </p>
+        <p>
+          This setup has made me much more productive. By turning my corrections
+          into reusable checks, I’ve stopped agents from repeating mistakes I
+          used to catch by hand.
+        </p>
+      </Project>
+      <Project
         name="Qualito"
         mark="dial"
         question="Can an AI agent score 100/100 without fixing anything?"
@@ -72,8 +92,9 @@ const posts = await publishedPosts();
           correction. It scored 100/100.
         </p>
         <p>
-          I’m investigating whether a developer’s correction can become a test
-          that catches the same mistake on the next task.
+          That score tells me about the session. To know whether the agent fixed
+          the bug, I’d want a test that fails on the original code and passes
+          with the patch.
         </p>
       </Project>
       <Project
@@ -118,11 +139,10 @@ const posts = await publishedPosts();
   <footer>
     <div class="wrap contact">
       <div>
-        <h2>What does your team still check by hand?</h2>
+        <h2>What would you delegate next?</h2>
         <p>
-          I’m exploring where small teams can automate repetitive work while
-          keeping important decisions in human hands. I’d love to hear about the
-          last time you caught something your software missed.
+          If you run a small team, I’d love to hear about one task you’d hand
+          over to an agent and what you’d still want to check yourself.
         </p>
       </div>
       <a href={SITE.linkedin}>Tell me on LinkedIn<Arrow /></a>

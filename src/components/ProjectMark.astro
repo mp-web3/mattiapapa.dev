@@ -1,6 +1,6 @@
 ---
 interface Props {
-  type: "dial" | "stack";
+  type: "dial" | "stack" | "review";
 }
 const { type } = Astro.props;
 ---
@@ -14,7 +14,26 @@ const { type } = Astro.props;
   fill="currentColor"
 >
   {
-    type === "dial" ? (
+    type === "review" ? (
+      <>
+        <path
+          d="M50 14C50 34 15 26 15 50S50 66 50 86C50 66 85 74 85 50S50 34 50 14Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="9"
+        />
+        <circle cx="50" cy="14" r="13" />
+        <circle cx="15" cy="50" r="13" />
+        <circle cx="85" cy="50" r="13" />
+        <circle cx="50" cy="86" r="13" />
+        <path
+          d="m36 49 10 10 18-20"
+          stroke="currentColor"
+          stroke-width="8"
+          fill="none"
+        />
+      </>
+    ) : type === "dial" ? (
       <>
         {Array.from({ length: 32 }, (_, i) => (
           <rect

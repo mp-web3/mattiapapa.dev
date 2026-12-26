@@ -23,8 +23,18 @@ test("homepage names the engineer and links directly to the code and contact", (
   assert.doesNotMatch(home, /AstroPaper|Mingalaba|jarvis-v3|mailto:/i);
 });
 
+const projects = [
+  ...home.matchAll(/<article class="project">(.+?)<\/article>/gs),
+].map(match => match[1]);
+
+test("personal delegation workflow leads selected work", () => {
+  assert.match(projects[0], /How much work can we reliably delegate to AI/);
+  assert.match(projects[0], /I decide which issues need a fix/);
+  assert.match(home, /expand what one person can accomplish/);
+});
+
 test("Qualito identifies the synthetic example and links to the product and score calculation", () => {
-  const project = home.match(/<article class="project">(.+?)<\/article>/s)[1];
+  const project = projects.find(article => article.includes("Qualito"));
   assert.match(project, /synthetic\s+bug-fixing session/);
   assert.match(project, /It scored 100\/100\./);
   assert.ok(project.includes('href="https://qualito.ai/"'));
