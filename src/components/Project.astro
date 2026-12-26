@@ -5,22 +5,25 @@ interface Props {
   name: string;
   question: string;
   mark: "dial" | "stack";
-  source: string;
+  links: { href: string; label: string; accessibleLabel?: string }[];
 }
-const { name, question, mark, source } = Astro.props;
-const filename = new URL(source).pathname.split("/").pop();
+const { name, question, mark, links } = Astro.props;
 ---
 
 <article class="project">
   <h3><ProjectMark type={mark} /><span>{name}</span></h3>
   <div class="explanation">
     <h4>{question}</h4>
-    <p><slot /></p>
+    <slot />
   </div>
-  <a
-    class="source"
-    href={source}
-    aria-label={`View ${name} source in ${filename} on GitHub`}
-    >{filename}<Arrow /></a
-  >
+  <div class="project-links">
+    {
+      links.map(({ href, label, accessibleLabel }) => (
+        <a href={href} aria-label={accessibleLabel}>
+          {label}
+          <Arrow />
+        </a>
+      ))
+    }
+  </div>
 </article>

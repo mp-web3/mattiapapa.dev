@@ -190,10 +190,14 @@ footer,
   left: -0.02em;
   top: 0;
 }
-.source {
+.project-links {
   grid-area: source;
-  justify-self: start;
-  margin: 0.45rem 0 0 calc(var(--mark) + var(--gap));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0.45rem 1rem 0 calc(var(--mark) + var(--gap));
+}
+.project-links a {
   font: 500 clamp(0.875rem, 1.15vw, 1.03rem)/1.4 var(--mono);
   letter-spacing: -0.015em;
 }
@@ -289,6 +293,14 @@ code {
     --mark: 3.1rem;
     --gap: 0.85rem;
   }
+  .project h3 {
+    display: flex;
+    align-items: center;
+    min-height: var(--mark);
+  }
+  .project-links {
+    margin-left: 0;
+  }
   .contact p {
     max-width: 31em;
   }
@@ -354,9 +366,6 @@ code {
     padding: 1.6rem 0 1rem;
   }
   .project h3 {
-    display: flex;
-    align-items: center;
-    min-height: var(--mark);
     font-size: 1.75rem;
     line-height: 1.15;
     padding-right: 0;
@@ -365,7 +374,6 @@ code {
     margin-top: 1.25rem;
   }
   .explanation h4 {
-    text-wrap: pretty;
     font-size: 1.5rem;
     line-height: 1.21;
   }
@@ -374,8 +382,13 @@ code {
     line-height: 1.44;
     letter-spacing: -0.022em;
   }
-  .source {
+  .project-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 1.6rem;
     margin: 0.75rem 0 0;
+  }
+  .project-links a {
     font-size: 0.94rem;
   }
   .contact {

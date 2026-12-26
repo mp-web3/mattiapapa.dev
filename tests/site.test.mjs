@@ -23,6 +23,26 @@ test("homepage names the engineer and links directly to the code and contact", (
   assert.doesNotMatch(home, /AstroPaper|Mingalaba|jarvis-v3|mailto:/i);
 });
 
+test("Qualito identifies the synthetic example and links to the product and score calculation", () => {
+  const project = home.match(/<article class="project">(.+?)<\/article>/s)[1];
+  assert.match(project, /synthetic\s+bug-fixing session/);
+  assert.match(project, /It scored 100\/100\./);
+  assert.ok(project.includes('href="https://qualito.ai/"'));
+  assert.match(project, /\/qualito\/core\/dqi\.py#L\d+-L\d+/);
+});
+
+test("the introduction matches the search, social and RSS descriptions", () => {
+  const lead = home.match(/<p class="lead">([^<]+)<\/p>/)[1];
+  for (const tag of [
+    'name="description"',
+    'property="og:description"',
+    'name="twitter:description"',
+  ]) {
+    assert.ok(home.includes(`${tag} content="${lead}"`), tag);
+  }
+  assert.ok(feed.includes(lead));
+});
+
 test("profile metadata and public image are present", () => {
   const script = home.match(
     /<script type="application\/ld\+json">(.+?)<\/script>/s

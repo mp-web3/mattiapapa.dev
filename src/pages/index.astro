@@ -57,23 +57,44 @@ const posts = await publishedPosts();
       <Project
         name="Qualito"
         mark="dial"
-        question="Did the agent actually fix the bug?"
-        source="https://github.com/mp-web3/qualito/blob/b5c6bd8728e7ede173499049e97a61c33b9c81e8/src/qualito/core/evaluator.py#L61-L66"
+        question="Can an AI agent score 100/100 without fixing anything?"
+        links={[
+          { label: "Explore Qualito", href: "https://qualito.ai/" },
+          {
+            label: "View the scoring logic",
+            href: "https://github.com/mp-web3/qualito/blob/b5c6bd8728e7ede173499049e97a61c33b9c81e8/src/qualito/core/dqi.py#L115-L143",
+          },
+        ]}
       >
-        I built Qualito to track Claude Code sessions. One check rewards using
-        three different tools. A single edit could fix the bug. I’d want to see
-        a test fail before the edit and pass afterward.
+        <p>
+          I built Qualito to inspect Claude Code sessions. I gave it a synthetic
+          bug-fixing session with three read-only tool calls and a final human
+          correction. It scored 100/100.
+        </p>
+        <p>
+          I’m investigating whether a developer’s correction can become a test
+          that catches the same mistake on the next task.
+        </p>
       </Project>
       <Project
         name="Claude Starter Kit"
         mark="stack"
         question="How do I keep passwords out of shared code?"
-        source="https://github.com/mp-web3/claude-starter-kit/blob/546c72c57357d07c6e62cb0daa0937dd6d347ba4/scripts/global-guard.py#L86-L93"
+        links={[
+          {
+            label: "global-guard.py",
+            accessibleLabel:
+              "View Claude Starter Kit source in global-guard.py on GitHub",
+            href: "https://github.com/mp-web3/claude-starter-kit/blob/546c72c57357d07c6e62cb0daa0937dd6d347ba4/scripts/global-guard.py#L86-L93",
+          },
+        ]}
       >
-        I published my setup for carrying tasks between Claude Code sessions. It
-        also checks commands before they run. One rule blocks the command <code
-          >git add .env</code
-        > because that file can hold passwords and API keys.
+        <p>
+          I published my setup for carrying tasks between Claude Code sessions.
+          It also checks commands before they run. One rule blocks the command <code
+            >git add .env</code
+          > because that file can hold passwords and API keys.
+        </p>
       </Project>
     </section>
 
@@ -99,8 +120,9 @@ const posts = await publishedPosts();
       <div>
         <h2>What does your team still check by hand?</h2>
         <p>
-          I’m exploring ideas for a business. I’d love to hear about the last
-          time you caught something your software missed.
+          I’m exploring where small teams can automate repetitive work while
+          keeping important decisions in human hands. I’d love to hear about the
+          last time you caught something your software missed.
         </p>
       </div>
       <a href={SITE.linkedin}>Tell me on LinkedIn<Arrow /></a>
