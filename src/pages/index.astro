@@ -44,8 +44,13 @@ const posts = await publishedPosts();
             >
             <span class="short-bio">mostly trading applications.</span>
           </p>
-          <nav aria-label="Profiles">
-            <a href={SITE.linkedin}>Say hello on LinkedIn<Arrow /></a>
+          <nav aria-label="Contact and profiles">
+            <a href={`mailto:${SITE.email}`}>
+              <span class="email-address">{SITE.email}</span>
+              <span class="email-label">Email me</span>
+              <Arrow />
+            </a>
+            <a href={SITE.linkedin}>LinkedIn<Arrow /></a>
             <a href={SITE.github}>GitHub<Arrow /></a>
           </nav>
         </div>
@@ -145,7 +150,7 @@ const posts = await publishedPosts();
           over to an agent and what you’d still want to check yourself.
         </p>
       </div>
-      <a href={SITE.linkedin}>Tell me on LinkedIn<Arrow /></a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}<Arrow /></a>
     </div>
   </footer>
 </Layout>

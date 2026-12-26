@@ -155,6 +155,17 @@ footer,
   margin-top: clamp(1rem, 1.75vw, 1.6rem);
   font-size: clamp(1rem, 1.39vw, 1.25rem);
 }
+.email-label {
+  display: none;
+}
+@media (max-width: 32rem) {
+  .email-label {
+    display: inline;
+  }
+  .email-address {
+    display: none;
+  }
+}
 .work h2,
 .writing h2 {
   border-bottom: var(--rule);

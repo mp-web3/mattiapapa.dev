@@ -20,7 +20,20 @@ test("homepage names the engineer and links directly to the code and contact", (
       )
     );
   }
-  assert.doesNotMatch(home, /AstroPaper|Mingalaba|jarvis-v3|mailto:/i);
+  assert.doesNotMatch(home, /AstroPaper|Mingalaba|jarvis-v3/i);
+});
+
+test("email leads the contact links and the footer shows the address", () => {
+  const email = "hello@mattiapapa.dev";
+  const nav = home.match(/<nav[^>]*>(.*?)<\/nav>/s)[1];
+  const links = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links, [
+    `mailto:${email}`,
+    "https://www.linkedin.com/in/mattia-papa/",
+    "https://github.com/mp-web3",
+  ]);
+  const footer = home.match(/<footer>(.*?)<\/footer>/s)[1];
+  assert.ok(footer.includes(`href="mailto:${email}">${email}`));
 });
 
 const projects = [
